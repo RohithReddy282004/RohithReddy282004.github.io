@@ -163,8 +163,59 @@ h2{font-size:clamp(26px,3.2vw,36px);letter-spacing:-.02em;margin:6px 0 12px}
 .cta .btns{justify-content:center;position:relative;z-index:1}
 footer{text-align:center;color:var(--mute);font-size:13px;padding:34px 0 46px}
 
+/* hero colour blobs + photo */
+.hero .blob{position:absolute;border-radius:50%;filter:blur(70px);opacity:.45;animation:drift 14s ease-in-out infinite}
+.hero .b1{width:360px;height:360px;background:#0ea5a4;left:-120px;top:-80px}
+.hero .b2{width:300px;height:300px;background:#6366f1;right:8%;bottom:-120px;animation-delay:-5s}
+.hero .b3{width:220px;height:220px;background:#f59e0b;right:38%;top:-60px;opacity:.25;animation-delay:-9s}
+@keyframes drift{33%{transform:translate(40px,30px) scale(1.08)}66%{transform:translate(-30px,20px) scale(.95)}}
+.me{display:flex;align-items:center;gap:16px;margin-bottom:18px}
+.ph{position:relative;width:96px;height:96px;flex:none}
+.ph:before{content:"";position:absolute;inset:-5px;border-radius:50%;background:conic-gradient(#5eead4,#60a5fa,#a78bfa,#f59e0b,#5eead4);animation:spin 6s linear infinite}
+.ph img{position:relative;width:100%;height:100%;border-radius:50%;object-fit:cover;border:4px solid var(--navy)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.me .nm{font-weight:800;font-size:18px}.me .sm{color:#9fb0c7;font-size:14px}
+
+/* featured strip */
+.featured{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-top:28px}
+.fcard{position:relative;border-radius:var(--r);padding:20px;color:#fff;overflow:hidden;box-shadow:var(--shadow);transition:transform .3s,box-shadow .3s}
+.fcard:hover{transform:translateY(-6px) rotate(-.5deg);box-shadow:0 20px 40px rgba(15,27,45,.25);text-decoration:none}
+.fcard:after{content:"";position:absolute;width:140px;height:140px;border-radius:50%;background:rgba(255,255,255,.12);right:-40px;bottom:-50px;transition:transform .5s}
+.fcard:hover:after{transform:scale(1.6)}
+.fcard .k{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;opacity:.85}
+.fcard h4{font-size:18px;margin:6px 0 4px}.fcard p{font-size:13px;opacity:.9}
+.fcard .go{position:absolute;right:16px;top:16px;font-size:18px;transition:transform .3s}.fcard:hover .go{transform:translate(4px,-4px)}
+
+/* themed project cards */
+.proj{--c1:var(--teal);--c2:var(--blue)}
+.proj[data-t=wh]{--c1:#f97316;--c2:#f59e0b}
+.proj[data-t=db]{--c1:#2563eb;--c2:#7c3aed}
+.proj[data-t=ts]{--c1:#0ea5a4;--c2:#22c55e}
+.proj[data-t=st]{--c1:#db2777;--c2:#f43f5e}
+.proj[data-t=fin]{--c1:#16a34a;--c2:#0d9488}
+.proj .vis{height:130px;background:linear-gradient(135deg,var(--c1),var(--c2));position:relative;overflow:hidden}
+.proj .vis svg{position:absolute;inset:0;width:100%;height:100%}
+.proj .vis .lbl{position:absolute;left:16px;bottom:12px;color:#fff;font-weight:800;font-size:13px;letter-spacing:.06em;text-transform:uppercase;text-shadow:0 1px 6px rgba(0,0,0,.2);background:rgba(0,0,0,.22);padding:3px 9px;border-radius:7px}
+.proj .meta{color:var(--c1)}
+.proj .chip{background:color-mix(in srgb,var(--c1) 12%,#fff);color:color-mix(in srgb,var(--c1) 70%,#0f1b2d)}
+.proj .links a{color:var(--c1)}
+.proj:hover{border-color:var(--c1)}
+.vis .dl{fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-dasharray:500;stroke-dashoffset:500}
+.proj.in .vis .dl{animation:draw 2s .3s ease forwards}
+.vis .pop{transform-box:fill-box;transform-origin:center;transform:scale(0)}
+.proj.in .vis .pop{animation:pop .5s cubic-bezier(.2,1.6,.4,1) forwards}
+@keyframes pop{to{transform:scale(1)}}
+.vis .belt{animation:belt 3s linear infinite}
+@keyframes belt{to{transform:translateX(60px)}}
+.vis .row{opacity:0}
+.proj.in .vis .row{animation:fade .4s forwards}
+.files{display:flex;flex-wrap:wrap;gap:6px}
+.files a{font-size:12px;font-weight:700;padding:4px 10px;border-radius:8px;border:1px solid color-mix(in srgb,var(--c1) 35%,#fff);color:var(--c1)}
+.files a:hover{background:color-mix(in srgb,var(--c1) 10%,#fff);text-decoration:none}
+
 @media (prefers-reduced-motion:reduce){
   *,*:before,*:after{animation:none!important;transition:none!important}
+  .vis .dl{stroke-dashoffset:0}.vis .pop{transform:none}.vis .row{opacity:1}
   .reveal{opacity:1;transform:none}
   .bars div{transform:none}.spark path.line{stroke-dashoffset:0}.spark path.area{opacity:1}
 }
@@ -175,6 +226,7 @@ footer{text-align:center;color:var(--mute);font-size:13px;padding:34px 0 46px}
 <nav><div class="wrap">
   <a class="logo" href="#top"><i>RM</i>Rohith Munagala</a>
   <ul>
+    <li><a href="#featured">Featured</a></li>
     <li><a href="#approach">Approach</a></li>
     <li><a href="#projects">Projects</a></li>
     <li><a href="#experience">Experience</a></li>
@@ -184,8 +236,9 @@ footer{text-align:center;color:var(--mute);font-size:13px;padding:34px 0 46px}
   </ul>
 </div></nav>
 
-<header class="hero" id="top"><div class="wrap">
+<header class="hero" id="top"><span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span><div class="wrap">
   <div>
+    <div class="me"><div class="ph"><img src="assets/rohith.jpg" alt="Rohith Reddy Munagala"></div><div><div class="nm">Rohith Reddy Munagala</div><div class="sm">MS Business Analytics · University of North Texas</div></div></div>
     <span class="tag"><span class="dot"></span>Open to Business Analyst &amp; Data Analyst roles</span>
     <h1>Hi, I'm Rohith.<br>I turn <span class="hl">business data</span> into decisions.</h1>
     <div class="role">I'm a <b id="typed">Business Analyst</b></div>
@@ -221,6 +274,16 @@ footer{text-align:center;color:var(--mute);font-size:13px;padding:34px 0 46px}
     <div class="stat reveal"><div class="n" data-count="6">0</div><p>end-to-end analytics projects on GitHub</p></div>
   </div>
 </div>
+
+<section id="featured" style="padding-bottom:0"><div class="wrap">
+  <div class="reveal"><div class="eyebrow">Featured</div><h2>Start here</h2></div>
+  <div class="featured">
+    <a class="fcard reveal" style="background:linear-gradient(135deg,#0f766e,#0ea5a4)" href="assets/Rohith_Munagala_Resume.pdf" target="_blank" rel="noopener"><span class="go">↗</span><div class="k">Resume</div><h4>Rohith Munagala, CV</h4><p>One page: experience, projects, skills</p></a>
+    <a class="fcard reveal" style="background:linear-gradient(135deg,#1d4ed8,#6366f1)" href="https://github.com/RohithReddy282004/port-congestion-forecasting/blob/main/docs/final_report.pdf" target="_blank" rel="noopener"><span class="go">↗</span><div class="k">Capstone report</div><h4>Port congestion forecast</h4><p>200 GB AIS data · XGBoost · $160K/yr value</p></a>
+    <a class="fcard reveal" style="background:linear-gradient(135deg,#c2410c,#f59e0b)" href="https://github.com/RohithReddy282004/hatchtrack-systems-analysis/blob/main/docs/hatchtrack_system_request_feasibility.pdf" target="_blank" rel="noopener"><span class="go">↗</span><div class="k">BA deliverable</div><h4>HatchTrack feasibility</h4><p>System request, requirements, risk</p></a>
+    <a class="fcard reveal" style="background:linear-gradient(135deg,#6d28d9,#db2777)" href="https://github.com/RohithReddy282004/certifications" target="_blank" rel="noopener"><span class="go">↗</span><div class="k">Certifications</div><h4>DataCamp · Coursera</h4><p>R, collaboration and teamwork</p></a>
+  </div>
+</div></section>
 
 <section id="approach"><div class="wrap">
   <div class="reveal"><div class="eyebrow">How I work</div><h2>From business question to recommendation</h2>
@@ -259,39 +322,43 @@ footer{text-align:center;color:var(--mute);font-size:13px;padding:34px 0 46px}
       </div>
     </article>
 
-    <article class="proj reveal"><div class="top"></div><div class="body">
+    <article class="proj reveal" data-t="wh"><div class="vis"><svg viewBox="0 0 320 130" preserveAspectRatio="none"><g class="belt" opacity=".9"><rect x="-60" y="58" width="34" height="26" rx="4" fill="rgba(255,255,255,.85)"/><rect x="0" y="58" width="34" height="26" rx="4" fill="rgba(255,255,255,.85)"/><rect x="60" y="58" width="34" height="26" rx="4" fill="rgba(255,255,255,.85)"/><rect x="120" y="58" width="34" height="26" rx="4" fill="rgba(255,255,255,.85)"/><rect x="180" y="58" width="34" height="26" rx="4" fill="rgba(255,255,255,.85)"/><rect x="240" y="58" width="34" height="26" rx="4" fill="rgba(255,255,255,.85)"/><rect x="300" y="58" width="34" height="26" rx="4" fill="rgba(255,255,255,.85)"/></g><line x1="0" y1="88" x2="320" y2="88" stroke="#fff" stroke-width="3"/><circle class="pop" cx="260" cy="34" r="14" fill="#fff" style="animation-delay:.6s"/><path class="dl" d="M252 34 l6 6 l12 -12" stroke="#f97316"/></svg><span class="lbl">Requirements → feasibility → UML</span></div><div class="body">
       <div class="meta">Business analysis</div>
       <h3>HatchTrack: AI Warehouse Receiving System</h3>
       <p>Systems analysis for an AI receiving assistant at a distribution centre with 200+ suppliers: system request, business requirements, feasibility, UML models and UI design.</p>
       <div class="chips"><span class="chip">Requirements</span><span class="chip">Feasibility</span><span class="chip">UML</span><span class="chip">UI design</span></div>
       <div class="links"><a href="https://github.com/RohithReddy282004/hatchtrack-systems-analysis" target="_blank" rel="noopener">Repository →</a></div>
+      <div class="files"><a href="https://github.com/RohithReddy282004/hatchtrack-systems-analysis/blob/main/docs/hatchtrack_system_request_feasibility.pdf" target="_blank">Feasibility PDF</a><a href="https://github.com/RohithReddy282004/hatchtrack-systems-analysis/blob/main/docs/uml_class_object_diagrams.pdf" target="_blank">UML PDF</a><a href="https://github.com/RohithReddy282004/hatchtrack-systems-analysis/blob/main/docs/ui_design_online_ordering.pdf" target="_blank">UI design</a></div>
     </div></article>
 
-    <article class="proj reveal"><div class="top"></div><div class="body">
+    <article class="proj reveal" data-t="db"><div class="vis"><svg viewBox="0 0 320 130" preserveAspectRatio="none"><g class="row" style="animation-delay:0.00s"><rect x="24" y="18" width="120" height="12" rx="6" fill="rgba(255,255,255,.85)"/><rect x="170" y="18" width="60" height="12" rx="6" fill="rgba(255,255,255,.45)"/></g><g class="row" style="animation-delay:0.15s"><rect x="24" y="40" width="157" height="12" rx="6" fill="rgba(255,255,255,.85)"/><rect x="193" y="40" width="60" height="12" rx="6" fill="rgba(255,255,255,.45)"/></g><g class="row" style="animation-delay:0.30s"><rect x="24" y="62" width="194" height="12" rx="6" fill="rgba(255,255,255,.85)"/><rect x="176" y="62" width="60" height="12" rx="6" fill="rgba(255,255,255,.45)"/></g><g class="row" style="animation-delay:0.45s"><rect x="24" y="84" width="121" height="12" rx="6" fill="rgba(255,255,255,.85)"/><rect x="199" y="84" width="60" height="12" rx="6" fill="rgba(255,255,255,.45)"/></g></svg><span class="lbl">SELECT · JOIN · GROUP BY</span></div><div class="body">
       <div class="meta">Data analysis · Databases</div>
       <h3>SQL &amp; NoSQL Business Analytics</h3>
       <p>AdventureWorks sales reporting in SQL Server (joins, aggregations, subqueries) and Yelp business queries in MongoDB, plus ER modelling and 3NF normalization.</p>
       <div class="chips"><span class="chip">SQL Server</span><span class="chip">MongoDB</span><span class="chip">ERD</span><span class="chip">Normalization</span></div>
       <div class="links"><a href="https://github.com/RohithReddy282004/sql-nosql-analytics" target="_blank" rel="noopener">Repository →</a></div>
+      <div class="files"><a href="https://github.com/RohithReddy282004/sql-nosql-analytics/tree/main/sql" target="_blank">SQL scripts</a><a href="https://github.com/RohithReddy282004/sql-nosql-analytics/tree/main/slides" target="_blank">Slides (PPTX)</a><a href="https://github.com/RohithReddy282004/sql-nosql-analytics/tree/main/docs" target="_blank">ERD &amp; 3NF</a></div>
     </div></article>
 
-    <article class="proj reveal"><div class="top"></div><div class="body">
+    <article class="proj reveal" data-t="ts"><div class="vis"><svg viewBox="0 0 320 130" preserveAspectRatio="none"><path class="dl" d="M0 80 C20 40 40 40 60 80 S100 120 120 70 S160 20 180 60 S220 110 240 55 S280 10 320 40"/><path class="dl" style="animation-delay:.8s;opacity:.5" d="M0 95 L320 45" stroke-dasharray="500"/></svg><span class="lbl">Seasonality · STL · k-NN</span></div><div class="body">
       <div class="meta">Forecasting · Machine learning</div>
       <h3>Time-Series Forecasting &amp; ML in R</h3>
       <p>Canadian gas production forecast with Box-Cox and STL decomposition (fpp3), and KNN regression tuned with cross-validation (caret).</p>
       <div class="chips"><span class="chip">R</span><span class="chip">fpp3</span><span class="chip">caret</span><span class="chip">R Markdown</span></div>
       <div class="links"><a href="https://github.com/RohithReddy282004/r-forecasting-ml" target="_blank" rel="noopener">Repository →</a></div>
+      <div class="files"><a href="https://github.com/RohithReddy282004/r-forecasting-ml/tree/main/notebooks" target="_blank">R Markdown</a><a href="https://github.com/RohithReddy282004/r-forecasting-ml/tree/main/reports" target="_blank">PDF reports</a></div>
     </div></article>
 
-    <article class="proj reveal"><div class="top"></div><div class="body">
+    <article class="proj reveal" data-t="st"><div class="vis"><svg viewBox="0 0 320 130" preserveAspectRatio="none"><circle class="pop" cx="20" cy="89.0" r="5" fill="rgba(255,255,255,.9)" style="animation-delay:0.00s"/><circle class="pop" cx="40" cy="98.8" r="5" fill="rgba(255,255,255,.9)" style="animation-delay:0.05s"/><circle class="pop" cx="60" cy="85.6" r="5" fill="rgba(255,255,255,.9)" style="animation-delay:0.10s"/><circle class="pop" cx="80" cy="95.4" r="5" fill="rgba(255,255,255,.9)" style="animation-delay:0.15s"/><circle class="pop" cx="100" cy="82.2" r="5" fill="rgba(255,255,255,.9)" style="animation-delay:0.20s"/><circle class="pop" cx="120" cy="69.0" r="5" fill="rgba(255,255,255,.9)" style="animation-delay:0.25s"/><circle class="pop" cx="140" cy="78.8" r="5" fill="rgba(255,255,255,.9)" style="animation-delay:0.30s"/><circle class="pop" cx="160" cy="65.6" r="5" fill="rgba(255,255,255,.9)" style="animation-delay:0.35s"/><circle class="pop" cx="180" cy="75.4" r="5" fill="rgba(255,255,255,.9)" style="animation-delay:0.40s"/><circle class="pop" cx="200" cy="62.199999999999996" r="5" fill="rgba(255,255,255,.9)" style="animation-delay:0.45s"/><circle class="pop" cx="220" cy="49.0" r="5" fill="rgba(255,255,255,.9)" style="animation-delay:0.50s"/><circle class="pop" cx="240" cy="58.8" r="5" fill="rgba(255,255,255,.9)" style="animation-delay:0.55s"/><circle class="pop" cx="260" cy="45.599999999999994" r="5" fill="rgba(255,255,255,.9)" style="animation-delay:0.60s"/><circle class="pop" cx="280" cy="55.4" r="5" fill="rgba(255,255,255,.9)" style="animation-delay:0.65s"/><circle class="pop" cx="300" cy="42.199999999999996" r="5" fill="rgba(255,255,255,.9)" style="animation-delay:0.70s"/><path class="dl" style="animation-delay:.9s" d="M10 104 L310 40"/></svg><span class="lbl">Hypothesis test · regression</span></div><div class="body">
       <div class="meta">Statistics</div>
       <h3>Bike Demand Regression</h3>
       <p>Hypothesis testing and stepwise regression on the drivers of bike-rental demand, such as weather, season and time of day.</p>
       <div class="chips"><span class="chip">SAS</span><span class="chip">Regression</span><span class="chip">Hypothesis testing</span></div>
       <div class="links"><a href="https://github.com/RohithReddy282004/bike-demand-regression" target="_blank" rel="noopener">Repository →</a></div>
+      <div class="files"><a href="https://github.com/RohithReddy282004/bike-demand-regression/blob/main/reports/bike_demand_final_report.pdf" target="_blank">Final report</a><a href="https://github.com/RohithReddy282004/bike-demand-regression/blob/main/sas/bike_demand_analysis.sas" target="_blank">SAS code</a></div>
     </div></article>
 
-    <article class="proj reveal"><div class="top"></div><div class="body">
+    <article class="proj reveal" data-t="fin"><div class="vis"><svg viewBox="0 0 320 130" preserveAspectRatio="none"><path class="dl" d="M10 120 L310 20"/><path class="dl" style="animation-delay:.5s;opacity:.7" d="M10 70 L310 50"/><circle class="pop" cx="160" cy="70" r="9" fill="#fff" style="animation-delay:1.6s"/></svg><span class="lbl">Break-even · NPV · markup</span></div><div class="body">
       <div class="meta">Financial modelling</div>
       <h3>Marketing Metrics Models</h3>
       <p>Excel decision models for NPV, break-even, channel markup and product cannibalization, used to compare go-to-market options.</p>
@@ -327,7 +394,7 @@ footer{text-align:center;color:var(--mute);font-size:13px;padding:34px 0 46px}
       <ul>
         <li>Analysed store- and category-level sales with SQL and Python, and built Tableau dashboards for revenue, sell-through and basket KPIs</li>
         <li>Built a location-scoring model in Python and Excel that ranked candidate new-store sites on footfall, demographics, competitor proximity and nearby-store sales</li>
-        <li>Automated weekly reporting with SQL extracts and refreshable dashboards, cutting manual effort by about 30%</li>
+        <li>Automated weekly reporting with SQL extracts and refreshable dashboards, cutting manual reporting effort for store managers</li>
       </ul>
     </div>
   </div>
