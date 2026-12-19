@@ -31,7 +31,8 @@ nav ul a.active{color:var(--teal)}
 @media(max-width:760px){nav ul{display:none}}
 
 /* hero */
-.hero{position:relative;overflow:hidden;background:var(--navy);color:#fff}
+.hero{position:relative;overflow:hidden;color:#fff;background:linear-gradient(100deg,rgba(18,35,63,.96) 0%,rgba(18,35,63,.88) 45%,rgba(18,35,63,.55) 100%),url(assets/cover.jpg) center 40%/cover no-repeat var(--navy);animation:kb 30s ease-in-out infinite alternate}
+@keyframes kb{to{background-position:center 40%,center 60%}}
 .hero:before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:40px 40px;mask-image:radial-gradient(ellipse at 70% 40%,#000 30%,transparent 75%)}
 .hero .wrap{position:relative;display:grid;grid-template-columns:1.15fr 1fr;gap:48px;align-items:center;padding-top:80px;padding-bottom:90px}
 @media(max-width:900px){.hero .wrap{grid-template-columns:1fr}}
@@ -450,7 +451,7 @@ footer{text-align:center;color:var(--mute);font-size:13px;padding:34px 0 46px}
     <h2>Let's talk about your next analytics hire</h2>
     <p>Open to Business Analyst, Data Analyst, Supply Chain and Operations Analyst roles. Based in the Dallas–Fort Worth area.</p>
     <div class="btns">
-      <a class="btn p" href="mailto:rohithreddymunagala@my.unt.edu">Email me</a>
+      <a class="btn p" href="mailto:m.rohithreddy2804@gmail.com">Email me</a>
       <a class="btn s" href="https://www.linkedin.com/in/rohith-reddy-26589622b" target="_blank" rel="noopener">LinkedIn</a>
       <a class="btn s" href="https://github.com/RohithReddy282004" target="_blank" rel="noopener">GitHub</a>
       <a class="btn s" href="assets/Rohith_Munagala_Resume.pdf" target="_blank" rel="noopener">Resume</a>
